@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ultimate Love Matcher 💖</title>
+
+<style>
+body {
+    background: linear-gradient(135deg, #141e30, #243b55);
+    color: white;
+    font-family: Arial;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.app {
+    width: 330px;
+    padding: 20px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    text-align: center;
+    box-shadow: 0 0 25px #ff4d6d;
+}
+select, input {
+    width: 100%;
+    padding: 10px;
+    margin: 6px 0;
+    border-radius: 10px;
+    border: none;
+}
+button {
+    width: 100%;
+    padding: 10px;
+    background: #ff4d6d;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+<h2>💖 Ultimate Love Matcher</h2>
+
+<input id="name" placeholder="Your Name">
+<input type="date" id="dob">
+
+<select id="gender"></select>
+<select id="preference"></select>
+<select id="color"></select>
+<select id="personality"></select>
+<select id="sport"></select>
+
+<button onclick="predict()">Find Match 😏</button>
+
+<div id="result"></div>
+</div>
+
+<script>
+
+// 💯 DATA ARRAYS
+let boyNames = ["Aarav","Kabir","Aryan","Arjun","Rohan","Aditya","Krish","Dev","Ishaan","Yash",
+"Reyansh","Vihaan","Shaurya","Rudra","Laksh","Manav","Vivaan","Dhruv","Kunal","Parth",
+"Rahul","Aman","Siddharth","Harsh","Kartik","Nikhil","Varun","Ankit","Rajat","Gaurav",
+"Rakesh","Sahil","Mohit","Deepak","Ravi","Sumit","Ajay","Vikas","Rohit","Abhishek",
+"Shivam","Pranav","Uday","Neeraj","Tarun","Akash","Vivek","Karan","Armaan","Zayan"];
+
+let girlNames = ["Riya","Zara","Ananya","Meera","Alisha","Priya","Sneha","Kavya","Ishita","Aditi",
+"Neha","Pooja","Simran","Anika","Ritika","Nisha","Tanya","Payal","Divya","Sanya",
+"Shruti","Komal","Muskan","Sakshi","Palak","Radhika","Anjali","Swati","Nikita","Shreya",
+"Trisha","Mahi","Juhi","Khushi","Roshni","Ayesha","Noor","Fatima","Zoya","Hina",
+"Rubi","Saba","Alina","Sara","Maria","Elena","Sofia","Lina","Mira","Tara"];
+
+let colors = ["Red","Blue","Green","Black","White","Pink","Purple","Orange","Yellow","Cyan",
+"Magenta","Grey","Brown","Gold","Silver","Teal","Navy","Maroon","Olive","Peach"];
+
+let personalities = ["Funny","Serious","Cool","Crazy","Chill","Smart","Shy","Bold","Kind","Savage",
+"Loyal","Romantic","Energetic","Lazy","Creative","Talkative","Silent","Friendly","Mysterious","Confident"];
+
+let sports = ["Football","Cricket","Basketball","Gaming","Badminton","Tennis","Hockey","Volleyball","Chess","Running"];
+
+// 🔥 FILL DROPDOWNS AUTOMATICALLY
+function fill(id, arr, label){
+    let select = document.getElementById(id);
+    select.innerHTML = `<option value="">${label}</option>`;
+    arr.forEach(x => {
+        select.innerHTML += `<option>${x}</option>`;
+    });
+}
+
+fill("gender", ["boy","girl"], "Your Gender");
+fill("preference", ["boy","girl"], "You Like");
+fill("color", colors, "Fav Colour");
+fill("personality", personalities, "Personality");
+fill("sport", sports, "Fav Sport");
+
+// 🤖 PREDICT FUNCTION
+function predict(){
+    let name = document.getElementById("name").value;
+    let dob = document.getElementById("dob").value;
+    let pref = document.getElementById("preference").value;
+
+    let age = new Date().getFullYear() - new Date(dob).getFullYear();
+
+    if(age < 14){
+        document.getElementById("result").innerText = "Too young bro 😭";
+        return;
+    }
+
+    let pool = (pref === "girl") ? girlNames : boyNames;
+
+    let match = pool[Math.floor(Math.random()*pool.length)];
+
+    document.getElementById("result").innerText =
+    `${name}, your future partner is 💖 ${match} 😏`;
+}
+
+</script>
+
+</body>
+</html>
